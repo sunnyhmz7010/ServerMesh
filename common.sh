@@ -538,6 +538,7 @@ ng_read_line() {
 ng_seed_default_configs() {
   if [[ ! -f "${NG_DATA_ROOT}/serverharbor.conf" && -f "${NG_DEFAULT_CONFIG_DIR}/serverharbor.conf" ]]; then
     cp "${NG_DEFAULT_CONFIG_DIR}/serverharbor.conf" "${NG_DATA_ROOT}/serverharbor.conf"
+    chmod 600 "${NG_DATA_ROOT}/serverharbor.conf" 2>/dev/null || true
   fi
 }
 
@@ -554,18 +555,20 @@ ng_get_nodes() {
 # 向配置文件的 __NODES__ 区段追加一个新节点
 ng_add_node_to_file() {
   local new_line="$1"
-  local tmp="${NG_CONFIG_FILE}.tmp"
   if [[ ! -f "${NG_CONFIG_FILE}" ]]; then
     printf '# ServerHarbor Configuration\n\n__NODES__\n%s\n__NODES__\n' "${new_line}" > "${NG_CONFIG_FILE}"
+    chmod 600 "${NG_CONFIG_FILE}" 2>/dev/null || true
     return 0
   fi
 
   if ! grep -q '^__NODES__$' "${NG_CONFIG_FILE}" 2>/dev/null; then
     printf '\n__NODES__\n%s\n__NODES__\n' "${new_line}" >> "${NG_CONFIG_FILE}"
+    chmod 600 "${NG_CONFIG_FILE}" 2>/dev/null || true
     return 0
   fi
 
-  # 保留 __NODES__ 之前的内容，重新拼接节点区段
+  local tmp
+  tmp=$(mktemp "${NG_CONFIG_FILE}.tmp.XXXXXX")
   local existing
   existing=$(ng_get_nodes)
   sed '/^__NODES__$/,$d' "${NG_CONFIG_FILE}" > "${tmp}"
@@ -578,7 +581,8 @@ ng_add_node_to_file() {
     printf '%s\n' "${new_line}"
     printf '%s\n' "__NODES__"
   } > "${NG_CONFIG_FILE}"
-  rm -f "${tmp}"
+  chmod 600 "${NG_CONFIG_FILE}" 2>/dev/null || true
+  rm -f "${tmp}" 2>/dev/null
 }
 
 # 从配置文件的 __NODES__ 区段删除指定名称的节点
@@ -587,10 +591,10 @@ ng_remove_node_from_file() {
   if [[ ! -f "${NG_CONFIG_FILE}" ]]; then
     return 0
   fi
-  local tmp="${NG_CONFIG_FILE}.tmp"
+  local tmp
+  tmp=$(mktemp "${NG_CONFIG_FILE}.tmp.XXXXXX")
   local existing
   existing=$(ng_get_nodes)
-  # 按名称过滤，排除匹配行
   local filtered
   filtered=$(printf '%s\n' "${existing}" | awk -F'\t' -v name="${name}" '$1 != name' || true)
   sed '/^__NODES__$/,$d' "${NG_CONFIG_FILE}" > "${tmp}"
@@ -602,7 +606,8 @@ ng_remove_node_from_file() {
     fi
     printf '%s\n' "__NODES__"
   } > "${NG_CONFIG_FILE}"
-  rm -f "${tmp}"
+  chmod 600 "${NG_CONFIG_FILE}" 2>/dev/null || true
+  rm -f "${tmp}" 2>/dev/null
 }
 
 # 在配置文件中重命名节点
@@ -612,10 +617,10 @@ ng_rename_node_in_file() {
   if [[ ! -f "${NG_CONFIG_FILE}" ]]; then
     return 0
   fi
-  local tmp="${NG_CONFIG_FILE}.tmp"
+  local tmp
+  tmp=$(mktemp "${NG_CONFIG_FILE}.tmp.XXXXXX")
   local existing
   existing=$(ng_get_nodes)
-  # 将匹配行的第一列（名称）替换为新名称
   local updated
   updated=$(printf '%s\n' "${existing}" | awk -F'\t' -v old="${old_name}" -v new="${new_name}" 'BEGIN{OFS="\t"} $1==old{$1=new} {print}')
   sed '/^__NODES__$/,$d' "${NG_CONFIG_FILE}" > "${tmp}"
@@ -627,7 +632,8 @@ ng_rename_node_in_file() {
     fi
     printf '%s\n' "__NODES__"
   } > "${NG_CONFIG_FILE}"
-  rm -f "${tmp}"
+  chmod 600 "${NG_CONFIG_FILE}" 2>/dev/null || true
+  rm -f "${tmp}" 2>/dev/null
 }
 
 # 统计已配置的节点数量

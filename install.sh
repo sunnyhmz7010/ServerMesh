@@ -339,6 +339,7 @@ seed_data_root() {
   mkdir -p "${DATA_ROOT}/logs" "${DATA_ROOT}/reports" "${DATA_ROOT}/state"
   if [[ ! -f "${DATA_ROOT}/serverharbor.conf" ]]; then
     cp "${APP_ROOT}/serverharbor.conf" "${DATA_ROOT}/serverharbor.conf"
+    chmod 600 "${DATA_ROOT}/serverharbor.conf" 2>/dev/null || true
   fi
 }
 

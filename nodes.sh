@@ -98,14 +98,13 @@ ng_setup_mutual_nodes() {
 
   if [[ "${auth_method}" == "password" ]] && command -v sshpass >/dev/null 2>&1; then
     use_sshpass=1
-    export SSHPASS="${key}"
   else
     ssh_opts+=(-i "${key}")
   fi
 
   local -a run_ssh=()
   if [[ "${use_sshpass}" -eq 1 ]]; then
-    run_ssh=(sshpass -e ssh "${ssh_opts[@]}" "${ssh_user}@${remote_ip}")
+    run_ssh=(sshpass -p "${key}" ssh "${ssh_opts[@]}" "${ssh_user}@${remote_ip}")
   else
     run_ssh=(ssh "${ssh_opts[@]}" "${ssh_user}@${remote_ip}")
   fi
@@ -148,14 +147,20 @@ fi' | "${run_ssh[@]}" bash -s 2>/dev/null || echo "")
 
   # 在对方服务器上执行注册脚本
   local remote_output
-  remote_output=$({
-    printf '%s\n' "${remote_conf}" "${my_alias}" "${my_ip}" "${ssh_port}" \
-      "${ssh_user}" "${auth_method}" "${key}"
-    cat <<'REMOTE_EOF'
+  remote_output=$("${run_ssh[@]}" bash -s -- "${remote_conf}" "${my_alias}" "${my_ip}" "${ssh_port}" "${ssh_user}" "${auth_method}" "${key}" <<'REMOTE_EOF'
+remote_conf="$1"
+my_alias="$2"
+my_ip="$3"
+ssh_port="$4"
+ssh_user="$5"
+auth_method="$6"
+ssh_key="$7"
 mkdir -p "$(dirname "${remote_conf}")"
 [[ -f "${remote_conf}" ]] || printf '# ServerHarbor Configuration\n\n__NODES__\n__NODES__\n' > "${remote_conf}"
-if grep -qF "${my_alias}	" "${remote_conf}" 2>/dev/null; then echo EXISTS; else
-  tmp="${remote_conf}.tmp"
+if grep -qF "${my_alias}	" "${remote_conf}" 2>/dev/null; then
+  echo EXISTS
+else
+  tmp=$(mktemp "${remote_conf}.tmp.XXXXXX")
   sed '/^__NODES__$/,$d' "${remote_conf}" > "${tmp}"
   existing=$(sed -n '/^__NODES__$/,/^__NODES__$/{ /^__NODES__$/d; p; }' "${remote_conf}" 2>/dev/null)
   { cat "${tmp}"; printf '%s\n' '__NODES__'
@@ -163,11 +168,12 @@ if grep -qF "${my_alias}	" "${remote_conf}" 2>/dev/null; then echo EXISTS; else
     printf '%s\t%s\t%s\t%s\t%s\t%s\ttrue\n' "${my_alias}" "${my_ip}" "${ssh_port}" "${ssh_user}" "${auth_method}" "${ssh_key}"
     printf '%s\n' '__NODES__'
   } > "${remote_conf}"
+  chmod 600 "${remote_conf}" 2>/dev/null || true
   rm -f "${tmp}"
   echo OK
 fi
 REMOTE_EOF
-  } | "${run_ssh[@]}" bash -s 2>&1) || true
+  2>&1) || true
 
   if echo "${remote_output}" | grep -q "^OK"; then
     if [[ "${NG_LANG}" == "en" ]]; then printf '  ✓ Self registered on remote\n'; else printf '  ✓ 本机已注册到对方服务器\n'; fi
@@ -614,7 +620,6 @@ ng_remote_execute() {
 
     if [[ "${node_auth}" == "password" ]] && command -v sshpass >/dev/null 2>&1; then
       use_sshpass=1
-      export SSHPASS="${node_key}"
     else
       ssh_opts+=(-i "${node_key}")
       ssh_opts_interactive+=(-i "${node_key}")
@@ -685,13 +690,13 @@ ng_remote_execute() {
       if [[ "${op_choice}" =~ ^[1-3]$ ]]; then
         # 交互式命令使用 -t 分配伪终端
         if [[ "${use_sshpass}" -eq 1 ]]; then
-          exec_ssh=(sshpass -e ssh "${ssh_opts_interactive[@]}" "${node_user}@${node_host}")
+          exec_ssh=(sshpass -p "${node_key}" ssh "${ssh_opts_interactive[@]}" "${node_user}@${node_host}")
         else
           exec_ssh=(ssh "${ssh_opts_interactive[@]}" "${node_user}@${node_host}")
         fi
       else
         if [[ "${use_sshpass}" -eq 1 ]]; then
-          exec_ssh=(sshpass -e ssh "${ssh_opts[@]}" "${node_user}@${node_host}")
+          exec_ssh=(sshpass -p "${node_key}" ssh "${ssh_opts[@]}" "${node_user}@${node_host}")
         else
           exec_ssh=(ssh "${ssh_opts[@]}" "${node_user}@${node_host}")
         fi

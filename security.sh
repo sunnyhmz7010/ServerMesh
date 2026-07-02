@@ -362,7 +362,8 @@ ng_integrity_create_baseline() {
   ng_report_separator
 
   # 遍历监控路径，计算文件哈希
-  local tmp_baseline="${baseline_file}.tmp"
+  local tmp_baseline
+  tmp_baseline=$(mktemp "${NG_STATE_DIR}/.integrity.XXXXXX")
   : > "${tmp_baseline}"
   local total_files=0
   local skipped_paths=0
@@ -588,7 +589,11 @@ ng_manage_watch_paths() {
           # 持久化到配置文件
           NG_WATCH_PATHS=$(echo "${NG_WATCH_PATHS}" | sed 's/^ *//')
           if grep -q '^NG_WATCH_PATHS=' "${NG_CONFIG_FILE}" 2>/dev/null; then
-            awk -v val="NG_WATCH_PATHS=\"${NG_WATCH_PATHS}\"" '/^NG_WATCH_PATHS=/{print val;next}{print}' "${NG_CONFIG_FILE}" > "${NG_CONFIG_FILE}.tmp" && mv -f "${NG_CONFIG_FILE}.tmp" "${NG_CONFIG_FILE}"
+            local _tmp_awk
+            _tmp_awk=$(mktemp "${NG_CONFIG_FILE}.tmp.XXXXXX")
+            awk -v val="NG_WATCH_PATHS=\"${NG_WATCH_PATHS}\"" '/^NG_WATCH_PATHS=/{print val;next}{print}' "${NG_CONFIG_FILE}" > "${_tmp_awk}" && mv -f "${_tmp_awk}" "${NG_CONFIG_FILE}"
+            chmod 600 "${NG_CONFIG_FILE}" 2>/dev/null || true
+            rm -f "${_tmp_awk}" 2>/dev/null
           else
             echo "NG_WATCH_PATHS=\"${NG_WATCH_PATHS}\"" >> "${NG_CONFIG_FILE}"
           fi
@@ -643,7 +648,11 @@ ng_manage_watch_paths() {
 
               # 更新配置文件
               if grep -q '^NG_WATCH_PATHS=' "${NG_CONFIG_FILE}" 2>/dev/null; then
-                awk -v val="NG_WATCH_PATHS=\"${NG_WATCH_PATHS}\"" '/^NG_WATCH_PATHS=/{print val;next}{print}' "${NG_CONFIG_FILE}" > "${NG_CONFIG_FILE}.tmp" && mv -f "${NG_CONFIG_FILE}.tmp" "${NG_CONFIG_FILE}"
+                local _tmp_awk2
+                _tmp_awk2=$(mktemp "${NG_CONFIG_FILE}.tmp.XXXXXX")
+                awk -v val="NG_WATCH_PATHS=\"${NG_WATCH_PATHS}\"" '/^NG_WATCH_PATHS=/{print val;next}{print}' "${NG_CONFIG_FILE}" > "${_tmp_awk2}" && mv -f "${_tmp_awk2}" "${NG_CONFIG_FILE}"
+                chmod 600 "${NG_CONFIG_FILE}" 2>/dev/null || true
+                rm -f "${_tmp_awk2}" 2>/dev/null
               fi
 
               if [[ "${NG_LANG}" == "en" ]]; then
@@ -659,7 +668,11 @@ ng_manage_watch_paths() {
         # 恢复默认监控路径
         NG_WATCH_PATHS=""
         if grep -q '^NG_WATCH_PATHS=' "${NG_CONFIG_FILE}" 2>/dev/null; then
-          awk -v val="NG_WATCH_PATHS=\"${NG_WATCH_PATHS}\"" '/^NG_WATCH_PATHS=/{print val;next}{print}' "${NG_CONFIG_FILE}" > "${NG_CONFIG_FILE}.tmp" && mv -f "${NG_CONFIG_FILE}.tmp" "${NG_CONFIG_FILE}"
+          local _tmp_awk3
+          _tmp_awk3=$(mktemp "${NG_CONFIG_FILE}.tmp.XXXXXX")
+          awk -v val="NG_WATCH_PATHS=\"${NG_WATCH_PATHS}\"" '/^NG_WATCH_PATHS=/{print val;next}{print}' "${NG_CONFIG_FILE}" > "${_tmp_awk3}" && mv -f "${_tmp_awk3}" "${NG_CONFIG_FILE}"
+          chmod 600 "${NG_CONFIG_FILE}" 2>/dev/null || true
+          rm -f "${_tmp_awk3}" 2>/dev/null
         else
           echo "NG_WATCH_PATHS=\"${NG_WATCH_PATHS}\"" >> "${NG_CONFIG_FILE}"
         fi

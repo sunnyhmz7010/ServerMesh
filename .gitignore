@@ -16,6 +16,9 @@ state/*.state
 state/*.sha256
 state/*.bak
 
+# Runtime configuration (may contain plaintext passwords)
+serverharbor.conf
+
 # OS files
 .DS_Store
 Thumbs.db
