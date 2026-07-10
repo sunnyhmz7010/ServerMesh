@@ -291,7 +291,13 @@ rg "pattern" .
 
 ## ⭐ 星标历史
 
-[![Star History Chart](https://api.star-history.com/svg?repos=sunnyhmz7010/ServerHarbor&type=Date)](https://star-history.com/#sunnyhmz7010/ServerHarbor&Date)
+<a href="https://www.star-history.com/?repos=sunnyhmz7010%2FServerHarbor&type=date&logscale=&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=sunnyhmz7010/ServerHarbor&type=date&theme=dark&logscale&legend=top-left&sealed_token=Ho1ocNMg3ofs7ZUavESVBKDeG3BouBJAB6PflCOdmFlU7UlChOJQx26uefmllJqR5nJd1PTfn723K8rXdnK8X_v9YFuxtUE3tFkPhpky0NLBAuQg-ReKv_nufXpAD1BjmXa1p2yNkpM3itZxnWHL9eDiAT7D6Ict8lrAsEAQH-Y6332caVFF44jYiPk5" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=sunnyhmz7010/ServerHarbor&type=date&logscale&legend=top-left&sealed_token=Ho1ocNMg3ofs7ZUavESVBKDeG3BouBJAB6PflCOdmFlU7UlChOJQx26uefmllJqR5nJd1PTfn723K8rXdnK8X_v9YFuxtUE3tFkPhpky0NLBAuQg-ReKv_nufXpAD1BjmXa1p2yNkpM3itZxnWHL9eDiAT7D6Ict8lrAsEAQH-Y6332caVFF44jYiPk5" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=sunnyhmz7010/ServerHarbor&type=date&logscale&legend=top-left&sealed_token=Ho1ocNMg3ofs7ZUavESVBKDeG3BouBJAB6PflCOdmFlU7UlChOJQx26uefmllJqR5nJd1PTfn723K8rXdnK8X_v9YFuxtUE3tFkPhpky0NLBAuQg-ReKv_nufXpAD1BjmXa1p2yNkpM3itZxnWHL9eDiAT7D6Ict8lrAsEAQH-Y6332caVFF44jYiPk5" />
+ </picture>
+</a>
 
 <div align="center">
   <sub>Built with ❤️ by Sunny</sub>
