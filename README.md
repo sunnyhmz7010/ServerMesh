@@ -8,14 +8,9 @@
   <a href="https://github.com/sunnyhmz7010/ServerHarbor/blob/main/LICENSE"><img src="https://img.shields.io/github/license/sunnyhmz7010/ServerHarbor?color=10b981" alt="License" /></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/sunnyhmz7010/ServerHarbor/releases">下载源码</a> ·
-  <a href="https://github.com/sunnyhmz7010/ServerHarbor/issues">反馈问题</a>
-</p>
-
 ---
 
-## ✨ 为什么做这个项目
+## ✨ 为什么做这个脚本
 
 多服务器运维里最常重复、也最容易出错的，往往不是复杂平台本身，而是那些高频基础动作：新服务器初始化、节点连通性检查、系统安全巡检、基础加固和结果留档。
 
@@ -68,7 +63,7 @@ curl --version
 apt update -y && apt install curl -y
 ```
 
-### 📦 使用方式
+### 📦 安装与运行
 
 1. 克隆仓库
 
@@ -144,7 +139,7 @@ shr
 
 ## 📖 使用说明
 
-### 1. 🚀 启动菜单
+### 🚀 启动菜单
 
 执行：
 
@@ -158,7 +153,7 @@ shr
 - `2` 安全卫士
 - `3` 节点管理
 
-### 2. 🖥️ 系统开荒
+### 🖥️ 系统开荒
 
 在菜单中选择 `1`，可执行：
 
@@ -168,7 +163,7 @@ shr
 - 系统状态查看
 - 生成详细开荒报告（CPU、内存、磁盘、网络、摘要）
 
-### 3. 🛡️ 安全卫士
+### 🛡️ 安全卫士
 
 在菜单中选择 `2`，可执行：
 
@@ -182,7 +177,7 @@ shr
 
 每个功能都有美化输出：分块展示、对齐的键值对、状态指示和操作建议。
 
-### 4. 🛰 节点管理
+### 🛰 节点管理
 
 在菜单中选择 `3`，可执行：
 
