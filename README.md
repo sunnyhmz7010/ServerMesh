@@ -284,16 +284,6 @@ rg "pattern" .
 
 本项目基于 [GPL-3.0](./LICENSE) 开源。
 
-## ⭐ 星标历史
-
-<a href="https://www.star-history.com/?repos=sunnyhmz7010%2FServerHarbor&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=sunnyhmz7010/ServerHarbor&type=date&theme=dark&legend=top-left&sealed_token=2jDiMTrfaSSeZHF0Ml_cBrO_JdGj3T2Ncq54kPeVqAC-B0CAbWzwYV0SAyogHHMLY3KCwT8VpB1wVKrxNBr4ZqVOd1qc6V5MDTGbEcxQQFdNFbmqsQp43oo2ReSF9VJWozXUKpOThHzDR653h-BzRbiWJeKEEONccujJZ7HevIv-6XOdjvkkkedZ1fE5" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=sunnyhmz7010/ServerHarbor&type=date&legend=top-left&sealed_token=2jDiMTrfaSSeZHF0Ml_cBrO_JdGj3T2Ncq54kPeVqAC-B0CAbWzwYV0SAyogHHMLY3KCwT8VpB1wVKrxNBr4ZqVOd1qc6V5MDTGbEcxQQFdNFbmqsQp43oo2ReSF9VJWozXUKpOThHzDR653h-BzRbiWJeKEEONccujJZ7HevIv-6XOdjvkkkedZ1fE5" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=sunnyhmz7010/ServerHarbor&type=date&legend=top-left&sealed_token=2jDiMTrfaSSeZHF0Ml_cBrO_JdGj3T2Ncq54kPeVqAC-B0CAbWzwYV0SAyogHHMLY3KCwT8VpB1wVKrxNBr4ZqVOd1qc6V5MDTGbEcxQQFdNFbmqsQp43oo2ReSF9VJWozXUKpOThHzDR653h-BzRbiWJeKEEONccujJZ7HevIv-6XOdjvkkkedZ1fE5" />
- </picture>
-</a>
-
 <div align="center">
   <sub>Built with ❤️ by Sunny</sub>
 </div>
