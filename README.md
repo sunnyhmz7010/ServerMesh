@@ -1,10 +1,14 @@
 <div align="center">
   <h1>ServerHarbor</h1>
-  <p>面向 Linux 多服务器场景的轻量级 Shell 运维工具集，把新机开荒、安全卫士与节点管理整合到一个交互式菜单里</p>
+  <p>用一个交互式菜单完成 Linux 服务器开荒、安全巡检与节点管理</p>
 </div>
 
 <p align="center">
-  <a href="https://github.com/sunnyhmz7010/ServerHarbor/tags"><img src="https://img.shields.io/github/v/tag/sunnyhmz7010/ServerHarbor?label=Release&color=3b82f6" alt="Release" /></a>
+  <img src="https://img.shields.io/badge/Shell-Bash-4EAA25?style=flat-square&amp;logo=gnubash&amp;logoColor=white" alt="Shell Bash" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/sunnyhmz7010/ServerHarbor/tags"><img src="https://img.shields.io/github/v/tag/sunnyhmz7010/ServerHarbor?label=Tag&amp;color=3b82f6" alt="Tag" /></a>
   <a href="https://github.com/sunnyhmz7010/ServerHarbor/blob/main/LICENSE"><img src="https://img.shields.io/github/license/sunnyhmz7010/ServerHarbor?color=10b981" alt="License" /></a>
 </p>
 
@@ -12,98 +16,33 @@
 
 ## ✨ 为什么做这个脚本
 
-多服务器运维里最常重复、也最容易出错的，往往不是复杂平台本身，而是那些高频基础动作：新服务器初始化、节点连通性检查、系统安全巡检、基础加固和结果留档。
+维护多台 Linux 服务器时，初始化环境、检查安全状态和切换 SSH 会话往往需要反复执行相似操作。ServerHarbor 将这些任务放进同一个终端菜单，每台服务器都能独立运行，无需部署专用控制端。
 
-ServerHarbor 的目标，就是用一个可以直接在 Linux 上运行的 Shell 项目，把这些高频操作做成统一入口：
-
-- 用交互式菜单整合多服务器常见运维任务
-- 保持每台节点都可以独立执行，不依赖固定主节点
-- 保持脚本结构清晰，便于后续继续增加更细的巡检或开荒动作
+- 新机初始化：按需安装基础工具和 Docker，查看系统资源与网络信息。
+- 日常维护：检查登录与访问日志、校验文件变化，并连接其他节点执行命令。
 
 ## 🚀 核心能力
 
-### 🖥️ 系统开荒
-
-- 安装常用基础工具（curl、socat、wget、sudo、iptables）
-- Docker 安装（自动检测地区，中国使用阿里云镜像）
-- 集成 [bbrv3-lite](https://github.com/ike-sh/bbrv3-lite) 和 [vps-tcp-tune](https://github.com/Eric86777/vps-tcp-tune) 网络调优脚本
-- 生成详细的系统开荒报告（CPU、内存、磁盘、网络、状态摘要）
-
-### 🛡️ 安全卫士
-
-- 失败登录统计与来源 IP 排行
-- 可疑 Web 请求扫描（SQL 注入、路径遍历等）
-- 防火墙状态查看与规则摘要
-- 文件完整性基线生成与校验
-- 安全评分计算（100 分制，含扣分项与修复建议）
-- 综合安全巡检报告
-
-### 🛰 节点管理
-
-- 通过配置文件管理节点（KEY=VALUE + TSV 节点块）
-- 建立互信节点（双向注册）
-- 远程执行命令或预设操作（基础软件、Docker、网络调优等）
+- 系统开荒：选择基础软件包、安装 Docker，或调用网络调优脚本。
+- 安全巡检：统计失败登录、扫描可疑 nginx 请求、查看防火墙状态并给出安全评分。
+- 文件完整性：配置监控路径，创建命名 SHA-256 基线，支持单个或全部基线校验。
+- 节点管理：维护 SSH 节点、查看连通状态、双向登记节点信息，并在选中节点上远程执行命令。
+- 命令行任务：直接运行节点探测、安全巡检和资源阈值检查，便于接入定时任务。
+- 中英界面：在线运行和安装时可选择中文或英文。
 
 ## ⚡ 快速开始
 
 ### 📋 前置要求
 
-- Linux 服务器或支持 Bash 的 Linux 环境
-- 需要 `root` 权限执行开荒、加固等操作
-
-检查本机 curl：
-
-```bash
-curl --version
-```
-
-如果未安装，请先执行：
-
-```bash
-apt update -y && apt install curl -y
-```
+- 运行系统：Linux 与 Bash；软件包安装适配 apt-get、dnf 和 yum。
+- 下载工具：使用在线或安装入口前准备好 curl 和 tar，并确保能访问 GitHub 与 raw.githubusercontent.com。
+- 操作权限：安装、更新、卸载和基础软件安装需要 root 权限；读取受限日志和文件也需要相应权限。
+- 节点连接：使用节点功能需要支持 `StrictHostKeyChecking=accept-new` 的 OpenSSH 客户端，以及 ping 和 nc；目标服务器需开放 SSH，密码认证还需要 sshpass。
+- 源码运行：选择克隆仓库的方式时需要 Git。
 
 ### 📦 安装与运行
 
-1. 克隆仓库
-
-```bash
-git clone https://github.com/sunnyhmz7010/ServerHarbor.git
-cd ServerHarbor
-```
-
-2. 赋予执行权限并启动
-
-```bash
-chmod +x menu.sh
-./menu.sh
-```
-
-### 📋 主菜单结构
-
-```
-[1] 🚀 系统开荒     基础软件 / Docker / 网络调优脚本
-[2] 🛡 安全卫士     认证日志 / Web 攻击 / 防火墙 / 完整性 / 安全评分
-[3] 🛰 节点管理     节点列表 / 建立互信 / 远程执行
-[4] ♻️ 更新         下载最新源码并重启
-[5] 🗑 卸载         从系统中移除 ServerHarbor（仅安装版）
-[0] ↩ 退出
-```
-
-3. 首次使用前，建议先检查配置
-
-- 安装版：`/opt/serverharbor/data/serverharbor.conf`
-- 在线版：`~/.config/serverharbor/serverharbor.conf`
-
-### 💻 一条命令直接运行
-
-```bash
-bash <(curl -q -fsSL "https://raw.githubusercontent.com/sunnyhmz7010/ServerHarbor/main/run.sh?$(date +%s)")
-```
-
-在线运行入口会先展示将执行的动作，再请求确认；确认前不会创建临时目录、下载源码包或尝试安装依赖。
-
-### 📥 一条命令安装
+#### 📥 安装脚本
 
 ```bash
 curl -q -fsSL "https://raw.githubusercontent.com/sunnyhmz7010/ServerHarbor/main/install.sh?$(date +%s)" | sudo bash
@@ -119,161 +58,141 @@ curl -q -fsSL "https://raw.githubusercontent.com/sunnyhmz7010/ServerHarbor/main/
 shr
 ```
 
-安装代码目录：
+#### 💻 在线运行
 
-```text
-/opt/serverharbor/app
+```bash
+bash <(curl -q -fsSL "https://raw.githubusercontent.com/sunnyhmz7010/ServerHarbor/main/run.sh?$(date +%s)")
 ```
 
-运行数据与用户配置目录：
-
-```text
-/opt/serverharbor/data
-```
-
-快捷命令：
-
-```text
-/usr/local/bin/shr
-```
+在线运行入口会先展示将执行的动作，再请求确认；确认前不会创建临时目录、下载源码包或尝试安装依赖。
 
 ## 📖 使用说明
 
-### 🚀 启动菜单
-
-执行：
-
-```bash
-./menu.sh
-```
-
-主菜单包含：
-
-- `1` 系统开荒
-- `2` 安全卫士
-- `3` 节点管理
-
 ### 🖥️ 系统开荒
 
-在菜单中选择 `1`，可执行：
+主菜单选择 `1`，再选择基础软件、Docker、网络调优或生成报告。
 
-- 基础软件安装
-- Docker 安装
-- bbrv3-lite / vps-tcp-tune 网络调优
-- 系统状态查看
-- 生成详细开荒报告（CPU、内存、磁盘、网络、摘要）
+基础软件安装支持按编号切换、`a` 全选、`n` 全不选、`y` 确认。apt 模式默认启用系统更新与升级，可按 `u` 关闭。网络调优入口分别调用 [bbrv3-lite](https://github.com/ike-sh/bbrv3-lite) 和 [vps-tcp-tune](https://github.com/Eric86777/vps-tcp-tune)，执行前会展示来源与命令并请求确认。
 
 ### 🛡️ 安全卫士
 
-在菜单中选择 `2`，可执行：
+主菜单选择 `2`，按任务选择登录统计、Web 请求扫描、防火墙状态或安全评分。
 
-- 生成综合安全报告
-- 查看失败登录统计
-- 查看可疑 Web 请求
-- 查看防火墙状态
-- 创建/校验文件完整性基线
-- 管理监控路径
-- 计算安全评分
+文件校验建议依次执行 `7` 管理监控路径、`5` 生成完整性基线、`6` 校验完整性基线。可为不同用途创建独立基线，并选择单个或全部校验。
 
-每个功能都有美化输出：分块展示、对齐的键值对、状态指示和操作建议。
+### 🛰️ 节点管理
 
-### 🛰 节点管理
+主菜单选择 `3`：
 
-在菜单中选择 `3`，可执行：
+- 节点列表：添加节点后，可按序号修改或删除。
+- 建立互信：将本机信息登记到选中节点，并检查双向网络连通性；两端的 SSH 登录凭据需分别准备。
+- 远程执行：在选中节点上运行在线版、安装 ServerHarbor、启动已安装版本，或输入自定义命令。
 
-- 列出、添加、删除节点（显示连通状态）
-- 建立互信节点（双向注册，自动验证连通性）
-- 远程执行命令或预设操作（基础软件、Docker、网络调优等）
+建议使用 SSH 密钥认证。密码认证会将密码明文写入配置文件，分享配置或提交问题前应删除凭据。
+
+### ⏱️ 命令行任务
+
+在源码目录执行；安装版可将 `bash menu.sh` 替换为 `shr`：
+
+```bash
+bash menu.sh --cron-probe
+bash menu.sh --cron-security > security-report.txt
+bash menu.sh --cron-alerts
+```
+
+三个参数依次用于节点探测、安全报告和资源阈值检查。`--cron-alerts` 超过阈值时输出告警并返回退出码 `1`，无告警时返回 `0`。参数执行一次即退出，定时调度需自行配置。
+
+### ♻️ 更新与卸载
+
+通过 `run.sh` 启动时，主菜单选择 `4` 会重新下载 main 分支源码并启动；安装版选择 `4` 通过安装器更新。源码运行请在仓库目录通过 Git 更新。
+
+安装版选择主菜单 `5` 卸载，也可执行：
+
+```bash
+sudo bash /opt/serverharbor/app/uninstall.sh
+```
+
+卸载时输入 `k` 保留数据、`y` 连同数据一起删除，默认取消。
 
 ## 🧠 功能细节
 
-### 📁 脚本结构
+### 📁 数据与配置
 
-- `menu.sh` 负责菜单与 CLI 入口
-- `common.sh` 负责共享变量、日志与配置加载
-- `bootstrap.sh` 负责系统开荒
-- `nodes.sh` 负责节点管理（含探测、批量操作）
-- `security.sh` 负责安全巡检
+| 运行方式 | 默认数据目录 | 配置文件 |
+| --- | --- | --- |
+| 在线运行 | `~/.config/serverharbor` | 数据目录下的 `serverharbor.conf` |
+| 安装运行 | `/opt/serverharbor/data` | 数据目录下的 `serverharbor.conf` |
 
-### 📊 报告与状态文件
+在线运行优先使用 `SERVERHARBOR_HOME`；未指定时，数据目录遵循 `XDG_CONFIG_HOME`。源码直启会根据安装标记选择运行模式，快速开始中的命令显式使用在线模式。
 
-- 探测、安全、开荒报告输出到 `reports/`
-- 节点状态与完整性基线保存在 `state/`
-- 运行日志输出到 `logs/`
+数据目录下，`logs/serverharbor.log` 保存操作日志，`state/integrity-名称.sha256` 保存文件基线。报告主要输出到终端，需要留档时按上方示例重定向保存；`reports/` 目录由程序创建。
 
-### 🔒 本地优先
+在线版与安装版数据分别保存。安装版可通过 `系统开荒 → 数据迁移` 合并数据，迁移前应备份配置与基线。
 
-- 不依赖专用控制面
-- 不引入额外组网工具作为前置条件
-- 以 Shell、SSH 和系统自带能力为核心
-- 保持轻量，方便在普通 Linux 服务器上直接运行
+### ⚙️ 常用配置
+
+运行后可在配置文件中设置以下参数，节点区段建议通过菜单维护：
+
+```bash
+NG_LANG="zh"
+NG_ALERT_CPU_THRESHOLD=80
+NG_ALERT_MEM_THRESHOLD=80
+NG_ALERT_DISK_THRESHOLD=90
+NG_WATCH_PATHS="/etc /var/www /root"
+```
+
+`NG_LANG` 支持 `zh` 和 `en`，阈值单位为百分比，监控路径用空格分隔。路径解析按空格拆分，请使用不含空格的路径。
+
+### 🔍 巡检与探测范围
+
+- 日志扫描：登录统计读取 `/var/log/auth.log` 或 `/var/log/secure`，Web 扫描读取 `/var/log/nginx/access.log`，结果取决于现有日志内容。
+- 安全评分：按 SSH 配置、防火墙工具和登录失败等规则提供检查线索，需结合服务器实际配置判断。
+- 文件基线：校验已记录文件的哈希；新增文件需重新生成基线后纳入检查。
+- 节点状态：先检查 ping，再用 nc 检查 SSH 端口；禁用 ICMP 或缺少探测工具时，显示的状态可能与实际 SSH 可用性不同。
 
 ## 🧱 技术栈
 
-- Shell：Bash
-- 系统工具：`curl`、`tar`、`ssh`、`sha256sum`、`grep`、`awk`、`sed`
-- 目标平台：Linux
+- Bash：交互式菜单、命令行入口与系统运维逻辑。
+- OpenSSH：远程登录、节点登记与远程命令执行。
+- GNU 工具：使用 awk、sed、grep 和 sha256sum 处理日志、配置与文件校验。
+- curl 与 tar：下载并解压在线运行和安装所需的源码。
 
 ## 🗂️ 项目结构
 
 ```text
 ServerHarbor/
-├─ menu.sh                      # 交互式菜单入口与 CLI 模式
-├─ common.sh                    # 共享变量、日志函数、配置加载、UI渲染、数据迁移等通用函数
-├─ bootstrap.sh                 # 系统开荒（基础软件、Docker、网络调优）
-├─ nodes.sh                     # 节点管理（配置、SSH、探测、批量操作）
-├─ security.sh                  # 安全巡检（登录、Web 攻击、防火墙、完整性）
-├─ serverharbor.conf            # 配置文件（全局设置 + 节点数据）
-├─ install.sh                   # 安装脚本
-├─ run.sh                       # 在线运行脚本
-├─ uninstall.sh                 # 卸载脚本
-├─ README.md                    # 项目说明
-├─ AGENTS.md                    # 仓库协作与工程规则
-├─ SECURITY.md                  # 安全报告策略
-├─ CODE_OF_CONDUCT.md           # 社区行为准则
-└─ LICENSE                      # GPL-3.0 许可证
+├── .github/ISSUE_TEMPLATE/  # 问题反馈模板
+├── menu.sh                 # 主菜单与 CLI 入口
+├── common.sh               # 配置、日志与共享函数
+├── bootstrap.sh            # 系统开荒与第三方调优入口
+├── security.sh             # 安全巡检与文件完整性
+├── nodes.sh                # 节点管理与远程执行
+├── run.sh                  # 在线运行入口
+├── install.sh              # 安装与更新
+├── uninstall.sh            # 卸载入口
+├── SECURITY.md             # 安全报告策略
+└── LICENSE                 # GPL-3.0 许可证
 ```
 
 ## 👨‍💻 本地开发
 
 ### 🧰 环境
 
-- Bash
-- Linux 常见系统工具链（grep、awk、sed、ssh、curl）
+- 开发平台：Linux。
+- 脚本运行时：Bash。
 
 ### ✅ 语法检查
 
 ```bash
-bash -n menu.sh common.sh bootstrap.sh security.sh nodes.sh install.sh run.sh uninstall.sh
+for script in *.sh; do
+  bash -n "$script" || exit
+done
 ```
 
 ### ▶️ 交互运行
 
 ```bash
-./menu.sh
-```
-
-### ⚙️ CLI 模式
-
-```bash
-./menu.sh --cron-probe      # 定时节点探测
-./menu.sh --cron-security   # 定时安全检查
-./menu.sh --cron-alerts     # 定时告警检查
-```
-
-### 🗑️ 卸载
-
-```bash
-curl -q -fsSL "https://raw.githubusercontent.com/sunnyhmz7010/ServerHarbor/main/uninstall.sh?$(date +%s)" | sudo bash
-```
-
-卸载脚本会先检查安装清单，仅删除 ServerHarbor 自己创建和管理的内容，不会无条件清理其他同名文件。
-
-### 🔍 仓库检查
-
-```bash
-git status
-rg "pattern" .
+SERVERHARBOR_RUNTIME=online bash menu.sh
 ```
 
 ## 🔐 安全报告
