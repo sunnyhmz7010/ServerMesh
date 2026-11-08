@@ -1,6 +1,6 @@
 <div align="center">
   <h1>ServerHarbor</h1>
-  <p>用一个交互式菜单完成 Linux 服务器开荒、安全巡检与节点管理</p>
+  <p>面向 Linux 多服务器场景的轻量级 Shell 运维工具集，把新机开荒、安全卫士与节点管理整合到一个交互式菜单里</p>
 </div>
 
 <p align="center">
