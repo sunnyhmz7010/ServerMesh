@@ -3,7 +3,7 @@
 set -euo pipefail
 
 PROJECT_NAME="ServerHarbor"
-ARCHIVE_URL="https://github.com/sunnyhmz7010/ServerHarbor/archive/refs/heads/main.tar.gz"
+ARCHIVE_URL="https://github.com/hyrchen/ServerHarbor/archive/refs/heads/main.tar.gz"
 TMP_ROOT="${TMPDIR:-/tmp}"
 WORK_DIR="$(mktemp -d "${TMP_ROOT%/}/serverharbor-run-XXXXXX")"
 ARCHIVE_PATH="${WORK_DIR}/serverharbor-run.tar.gz"
@@ -308,7 +308,7 @@ main() {
     export SERVERHARBOR_REFRESHING=1
     export SERVERHARBOR_REFRESH_RETRY=$((current_retry + 1))
     local refresh_script="${TMP_ROOT%/}/serverharbor-refresh-$$.sh"
-    curl -q -fsSL "https://raw.githubusercontent.com/sunnyhmz7010/ServerHarbor/main/run.sh?$(date +%s)" -o "${refresh_script}"
+    curl -q -fsSL "https://raw.githubusercontent.com/hyrchen/ServerHarbor/main/run.sh?$(date +%s)" -o "${refresh_script}"
     chmod +x "${refresh_script}"
     exec bash "${refresh_script}" "$@"
   fi

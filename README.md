@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/sunnyhmz7010/ServerHarbor/tags"><img src="https://img.shields.io/github/v/tag/sunnyhmz7010/ServerHarbor?label=Tag&amp;color=3b82f6" alt="Tag" /></a>
-  <a href="https://github.com/sunnyhmz7010/ServerHarbor/blob/main/LICENSE"><img src="https://img.shields.io/github/license/sunnyhmz7010/ServerHarbor?color=10b981" alt="License" /></a>
+  <a href="https://github.com/hyrchen/ServerHarbor/tags"><img src="https://img.shields.io/github/v/tag/hyrchen/ServerHarbor?label=Tag&amp;color=3b82f6" alt="Tag" /></a>
+  <a href="https://github.com/hyrchen/ServerHarbor/blob/main/LICENSE"><img src="https://img.shields.io/github/license/hyrchen/ServerHarbor?color=10b981" alt="License" /></a>
 </p>
 
 ---
@@ -45,7 +45,7 @@
 #### 📥 安装脚本
 
 ```bash
-curl -q -fsSL "https://raw.githubusercontent.com/sunnyhmz7010/ServerHarbor/main/install.sh?$(date +%s)" | sudo bash
+curl -q -fsSL "https://raw.githubusercontent.com/hyrchen/ServerHarbor/main/install.sh?$(date +%s)" | sudo bash
 ```
 
 安装器会在执行任何包安装、目录创建或文件写入之前，先展示计划动作并请求确认。
@@ -61,7 +61,7 @@ shr
 #### 💻 在线运行
 
 ```bash
-bash <(curl -q -fsSL "https://raw.githubusercontent.com/sunnyhmz7010/ServerHarbor/main/run.sh?$(date +%s)")
+bash <(curl -q -fsSL "https://raw.githubusercontent.com/hyrchen/ServerHarbor/main/run.sh?$(date +%s)")
 ```
 
 在线运行入口会先展示将执行的动作，再请求确认；确认前不会创建临时目录、下载源码包或尝试安装依赖。

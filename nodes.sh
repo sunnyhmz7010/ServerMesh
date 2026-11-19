@@ -656,11 +656,11 @@ ng_remote_execute() {
       case "${op_choice}" in
         1)
           # 运行在线版：通过 curl 下载 run.sh 并执行
-          cmd="bash <(curl -q -fsSL 'https://raw.githubusercontent.com/sunnyhmz7010/ServerHarbor/main/run.sh?$(date +%s)')"
+          cmd="bash <(curl -q -fsSL 'https://raw.githubusercontent.com/hyrchen/ServerHarbor/main/run.sh?$(date +%s)')"
           ;;
         2)
           # 安装 ServerHarbor
-          cmd="curl -q -fsSL 'https://raw.githubusercontent.com/sunnyhmz7010/ServerHarbor/main/install.sh?$(date +%s)' | sudo bash"
+          cmd="curl -q -fsSL 'https://raw.githubusercontent.com/hyrchen/ServerHarbor/main/install.sh?$(date +%s)' | sudo bash"
           ;;
         3)
           # 运行已安装的版本
